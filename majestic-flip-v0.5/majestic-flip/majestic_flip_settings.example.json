@@ -1,0 +1,12 @@
+{
+  "interval_secs": 45,
+  "rows": 7,
+  "db_path": "majestic_flip.db",
+  "tesseract": "tesseract",
+  "tessdata": null,
+  "rule": {
+    "engine": 4,
+    "transmission": 3,
+    "turbo": 1
+  }
+}
