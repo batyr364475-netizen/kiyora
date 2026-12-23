@@ -1,0 +1,26 @@
+[package]
+name = "majestic-flip"
+version = "0.2.0"
+edition = "2021"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+thiserror = "1"
+rusqlite = { version = "0.31", features = ["bundled"] }
+image = { version = "0.24", default-features = false, features = ["png"] }
+# Захват экрана Windows. Не собирается без проверки на сборочной машине.
+xcap = { version = "0.0.12", optional = true }
+# Оконный интерфейс. Версия 0.24 выбрана, потому что собирается под Rust 1.75.
+eframe = { version = "0.24", optional = true }
+
+[features]
+default = []
+capture = ["dep:xcap"]
+gui = ["dep:eframe"]
+
+[[bin]]
+name = "majestic-overlay"
+path = "src/bin/majestic_overlay.rs"
+required-features = ["gui"]
